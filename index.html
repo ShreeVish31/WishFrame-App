@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>WishFrame | Personalized Birthday Surprise</title>
+
+    <!-- PWA / Mobile App Meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#ff4d8d">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+
+<body class="theme-friends"> <!-- Default theme -->
+
+    <div id="app">
+        <div class="bg-overlay"></div>
+        <div class="floating-elements" id="floatingElements"></div>
+
+        <!-- 1. HOME SCREEN -->
+        <section id="screen-home" class="screen active">
+            <div class="content-wrapper">
+                <h1 class="gsap-reveal">✨ A Special Surprise <br>Awaits You ✨</h1>
+                <p class="gsap-reveal">Ready to experience something magical?</p>
+            </div>
+            <button class="btn btn-primary gsap-reveal" id="btn-start">
+                Start Experience 🎁
+            </button>
+        </section>
+
+        <!-- 2. THEME SELECTION SCREEN -->
+        <section id="screen-theme" class="screen">
+            <div class="content-wrapper">
+                <h1>Choose Your Vibe</h1>
+                <p>Select a theme for the celebration</p>
+
+                <div class="theme-container">
+                    <div class="theme-card" data-theme="love">
+                        <i>❤️</i>
+                        <span>Love</span>
+                    </div>
+                    <div class="theme-card" data-theme="friends">
+                        <i>🎉</i>
+                        <span>Friends</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="btn-theme-next" disabled>
+                Continue ✨
+            </button>
+        </section>
+
+        <!-- 3. DETAILS SCREEN -->
+        <section id="screen-details" class="screen">
+            <div class="content-wrapper">
+                <h1>Tell Us More</h1>
+                <p>Just a few basic details...</p>
+
+                <div class="input-group">
+                    <input type="text" id="input-name" placeholder="Who is the Birthday Star?">
+                    <input type="number" id="input-age" placeholder="How old are they turning?">
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="btn-details-next">
+                Next Step →
+            </button>
+        </section>
+
+        <!-- 4. CAKE CUTTING SCREEN -->
+        <section id="screen-cake" class="screen">
+            <div class="content-wrapper">
+                <h1>Make a Wish! 🎂</h1>
+                <p>Tap the candle to blow it out and cut the cake</p>
+
+                <div class="cake-container" id="cake-trigger">
+                    <div class="cake-layer layer-top"></div>
+                    <div class="cake-layer layer-middle"></div>
+                    <div class="cake-layer layer-bottom"></div>
+                    <div class="candle">
+                        <div class="flame" id="candle-flame"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cake-message" style="display:none; width: 100%; display: flex; justify-content: center;">
+                <button class="btn btn-primary" id="btn-cake-next">
+                    See the Message ❤️
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. BURNT PAPER MESSAGE SCREEN -->
+        <section id="screen-message" class="screen">
+            <div class="content-wrapper">
+                <div class="notebook-paper">
+                    <div class="content">
+                        <p id="typed-message"></p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="btn-message-next">
+                Choose Memories 📸
+            </button>
+        </section>
+
+        <!-- 6. UPLOAD SCREEN -->
+        <section id="screen-upload" class="screen">
+            <div class="content-wrapper">
+                <h1>Memories in Motion</h1>
+                <p>Select 4-6 beautiful photos from your gallery</p>
+
+                <div class="upload-btn" id="upload-trigger">
+                    <i>📷</i>
+                    <h3>Select Photos</h3>
+                    <p>(4-6 images recommended)</p>
+                </div>
+
+                <input type="file" id="image-input" accept="image/*" multiple style="display:none;">
+
+                <div class="preview-grid" id="preview-grid"></div>
+            </div>
+
+            <button class="btn btn-primary" id="btn-upload-next" disabled>
+                Create Video 🎬
+            </button>
+        </section>
+
+        <!-- SONG SELECTOR MODAL -->
+        <div id="song-modal" class="modal">
+            <div class="modal-content">
+                <h2>Select Soundtrack 🎵</h2>
+                <div class="song-list">
+                    <div class="song-option" data-audio="audio-song-1">
+                        <span>🇮🇳 Bollywood Magic 1</span>
+                    </div>
+                    <div class="song-option" data-audio="audio-song-2">
+                        <span>🇮🇳 Bollywood Party 2</span>
+                    </div>
+                    <div class="song-option" data-audio="audio-song-3">
+                        <span>🇺🇸 English Pop Hit</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. FINAL VIDEO SCREEN -->
+        <section id="screen-final" class="screen">
+            <div class="content-wrapper">
+                <h1 id="final-wish">Happy Birthday!</h1>
+
+                <div class="video-container" id="slideshow-container">
+                    <!-- Slideshow images will be injected here -->
+                </div>
+
+                <button id="btn-unmute-manual" class="btn"
+                    style="margin-top:20px; background: rgba(255,255,255,0.2); color: white; display: none;">
+                    🔇 Tap if no sound
+                </button>
+            </div>
+
+            <button class="btn btn-primary btn-restart">
+                Play Again 🔄
+            </button>
+        </section>
+
+    </div>
+
+    <!-- Audio Assets -->
+    <audio id="audio-song-1" loop preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/03/10/audio_50269f884a.mp3" type="audio/mp3">
+    </audio>
+    <audio id="audio-song-2" loop preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/01/18/audio_d0a13f69d2.mp3" type="audio/mp3">
+    </audio>
+    <audio id="audio-song-3" loop preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2022/01/21/audio_03138379fd.mp3" type="audio/mp3">
+    </audio>
+    <audio id="audio-blow" preload="auto" crossorigin="anonymous">
+        <source src="https://assets.mixkit.co/sfx/download/mixkit-fire-whoosh-1234.mp3" type="audio/mp3">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
